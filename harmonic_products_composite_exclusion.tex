@@ -779,6 +779,49 @@ The Euler factor $2=(1-1/2)^{-1}$ is attached to the prime $2$.
 This is distinct from assigning one normalized factor of two
 to every odd denominator in \eqref{eq:local-two}.
 
+\subsection{Binomial closed forms for the prime and Euler products}
+Combine \eqref{eq:source-216-derivation} with the closed forms
+$D_M=M U_M=M\binom{2M}{M}/2^M$ from
+\eqref{eq:odd-factorial-products}. Direct substitution gives
+\begin{equation}\label{eq:binomial-combined-unsimplified}
+ \frac1{Q_{\rm p}(M)Q_{\rm c}(M)}
+ =2^{-(P_M+C_M)}D_M
+ =\frac{M\binom{2M}{M}}{2^{M+P_M+C_M}}.
+\end{equation}
+Since $P_M+C_M=M-1$, this becomes
+\begin{equation}\label{eq:binomial-combined-product}
+ \boxed{Q_{\rm p}(M)Q_{\rm c}(M)
+       =\frac{2^{2M-1}}{M\binom{2M}{M}}.}
+\end{equation}
+Consequently, once composite exclusion supplies the odd-composite
+product $Q_{\rm c}(M)$, the odd-prime product is determined by
+\begin{equation}\label{eq:binomial-prime-product}
+ \boxed{Q_{\rm p}(M)=
+ \frac{2^{2M-1}}{M\binom{2M}{M}\,Q_{\rm c}(M)}.}
+\end{equation}
+Finally substitute this into
+$\mathcal E_{2M}(1)=2/Q_{\rm p}(M)$ from
+\eqref{eq:parity-euler-one} to obtain
+\begin{equation}\label{eq:binomial-euler-product}
+ \boxed{\mathcal E_{2M}(1)
+       =\frac{M\binom{2M}{M}}{2^{2M-2}}\,Q_{\rm c}(M).}
+\end{equation}
+These formulas use only the odd-composite product because the
+even factors have already been accounted for by the binomial
+closed form and the separate Euler factor for $2$.
+For $M=13$ and $Q_{\rm c}(13)=512/675$, they recover
+$Q_{\rm p}(13)=221184/676039$ and
+$\mathcal E_{26}(1)=676039/110592$.
+
+The two original equations involving $D_M$ and $U_M$ are
+dependent: multiplying $U_MQ_{\rm p}Q_{\rm c}=2^{P_M+C_M}/M$
+by $M$ gives $D_MQ_{\rm p}Q_{\rm c}=2^{P_M+C_M}$.
+They involve the exponent counts only through $P_M+C_M$ and
+therefore do not determine the two counts separately.
+Equations~\eqref{eq:binomial-prime-product} and
+\eqref{eq:binomial-euler-product} express the remaining dependence
+on the composite product; they do not bypass its classification.
+
 \subsection{Removing multiples from an existing series}
 Building a product by division should be distinguished from
 removing terms from a series already formed. For $\Re s>1$,

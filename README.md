@@ -71,6 +71,16 @@ Section 8 compares multiplication of all-integer factors with reciprocal prime f
 
 The finite cancellation identity is proved in the paper. The infinite Euler product converges to zeta(s) for Re(s) > 1; the finite prime products at s = 1 diverge as the cutoff grows. Standard identities are cited to [NIST DLMF Section 25.2](https://dlmf.nist.gov/25.2).
 
+Section 8.4 also combines the reciprocal-product identity with U_M = binomial(2M,M)/2^M and D_M = M U_M. It gives the closed forms
+
+```math
+Q_{\mathrm p}(M)=\frac{2^{2M-1}}{M\binom{2M}{M}Q_{\mathrm c}(M)},
+\qquad
+\mathcal E_{2M}(1)=\frac{M\binom{2M}{M}}{2^{2M-2}}Q_{\mathrm c}(M).
+```
+
+Thus the odd-prime product and finite Euler product follow once the odd-composite product is supplied. The D_M and U_M equations are dependent, so they do not separately determine the prime and composite counts.
+
 ## Background: the sum and logarithmic wrapping
 
 The related repository [Logarithmic_Wrapping](https://github.com/shaimaasultan/Logarithmic_Wrapping) provides the detailed background for the sum f(T,n), the complex phase, and the principal-power wrapping map used in this paper. Start with its [README](https://github.com/shaimaasultan/Logarithmic_Wrapping#readme), or read [Reciprocal Maps from Complex Powers and Logarithmic Wrapping](https://github.com/shaimaasultan/Logarithmic_Wrapping/blob/main/reciprocal_wrapping_shaimaa_said_soltan.pdf) for the proofs and branch conventions.
