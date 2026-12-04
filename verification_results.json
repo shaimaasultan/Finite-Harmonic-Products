@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "checks": {
+    "prime_sets_against_sieve": 1000,
+    "distinct_composite_sets_against_sieve": 1000,
+    "count_partition": 1000,
+    "binary_exponents": 1000,
+    "single_prime_increment": 999,
+    "twin_ratio_against_sieve": 999,
+    "twin_classification_against_sieve": 999,
+    "reciprocal_product": 100,
+    "normalized_odd2_product": 100,
+    "normalized_odd1_product": 100,
+    "odd2_to_odd1_ratio": 100,
+    "normalized_even_product": 100,
+    "prime_normalized_product": 100,
+    "composite_normalized_product": 100,
+    "split_normalization": 100,
+    "source_general_prime_reciprocal": 100,
+    "source_general_composite_reciprocal": 100,
+    "source_2161_odd2": 100,
+    "source_2162_odd1": 100,
+    "source_217_half": 100,
+    "source_218_one": 100,
+    "odd1_binomial_closed_form": 100,
+    "finite_euler_composite_cancellation": 300,
+    "all_integer_chain_at_one": 100,
+    "finite_euler_at_one": 100,
+    "euler_odd_prime_connection": 50,
+    "euler_even_odd_composite_connection": 50,
+    "termwise_prime_parameters": 200,
+    "termwise_count_partition": 200,
+    "termwise_binary_harmonic_weight": 200,
+    "negative_index_endpoints_and_exponent": 200,
+    "sine_extraction_squared_exact": 200,
+    "sine_extraction_numerical": 200,
+    "reindexed_finite_harmonic_sums": 100,
+    "cutoff_26_source_values": 4,
+    "duplicate_product_45_present": 1,
+    "sum_factor_witness": 784,
+    "relative_angle_classes": 200,
+    "individual_reciprocal_complex_power": 199,
+    "binary_complex_power_representation": 16,
+    "invalid_cutoff_index_rejected": 4
+  },
+  "total_checks": 11605,
+  "independent_sieve_limit": 2001,
+  "partition_cutoff_indices_M": [
+    1,
+    1000
+  ],
+  "exact_product_indices_M": [
+    1,
+    100
+  ],
+  "twin_center_indices_M": [
+    2,
+    1000
+  ],
+  "termwise_denominators": [
+    1,
+    200
+  ],
+  "reindexed_partial_sum_limits": [
+    1,
+    100
+  ],
+  "finite_euler_cutoffs": [
+    2,
+    101
+  ],
+  "exact_euler_exponents": [
+    1,
+    2,
+    3
+  ],
+  "arithmetic": "integer and Fraction; complex checks use a tolerance"
+}

@@ -1,0 +1,971 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{verbatim,graphicx}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,
+ pdftitle={Finite Harmonic Products, Composite Exclusion, and Powers-of-Two Prime-Count Encodings},
+ pdfauthor={shaimaa said soltan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\CP}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Log}{Log}
+\setlength{\emergencystretch}{2em}
+\title{Finite Harmonic Products, Composite Exclusion,\\
+and Powers-of-Two Prime-Count Encodings}
+\author{shaimaa said soltan\\[5pt]\small Written and reviewed by GPT (OpenAI)}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite, explicitly indexed account of the connection between
+telescoping reciprocal products, a linear finite sum, and the separation
+of odd integers into primes and composites. The sum $f(T,n)=T(n-2)$
+generates multiplication rows; their distinct nontrivial odd products
+give all odd composites below a prescribed cutoff. Normalizing each
+odd reciprocal factor contributes exactly one factor of two. This
+yields $P_M+C_M=M-1$ and a binary prime-count encoding
+$B_M=2^{M-1-C_M}=2^{P_M}$ for odd primes below $2M$.
+Single-step ratios encode primality of successive odd candidates,
+and a two-step ratio equals four exactly at twin-prime centers.
+We prove these identities, specify all finite endpoints, reproduce
+the source manuscript's example at cutoff $26$, and connect the
+construction to principal complex powers and angle classes.
+The identities are representations of ordinary divisibility and
+counting; composite enumeration remains the computational step.
+Exact-arithmetic code and independent checks accompany the paper.
+\end{abstract}
+\noindent\textbf{Keywords:} finite products; harmonic numbers;
+composite exclusion; prime counting; twin-prime candidates; complex powers.
+
+\section{Purpose, provenance, and conventions}
+This companion paper develops the finite-product ideas in the author's
+\emph{On Harmonic Series} manuscript \cite{source} together with the
+linear sums and principal-power construction of \cite{wrapping}.
+The source's calculator examples suggest a useful normalization:
+one factor of two is assigned to each odd denominator. Here we
+separate the cutoff, the number of terms, and the values of the
+denominators so that no symbol denotes both a count and a prime.
+
+Unless a termwise cutoff is explicitly specified, counting cutoffs
+in Sections~2--7 are $N=2M$, with an integer
+$M\ge1$. Odd denominators are exactly $3,5,\ldots,2M-1$;
+there are $M-1$ of them. Products over empty sets equal $1$ and
+their counts equal $0$. A composite is an integer greater than one
+with a nontrivial factorization. The prime $2$ is excluded from
+the odd-prime count and is handled separately when necessary.
+The phrase ``composite primes'' in the source is interpreted here
+as \emph{odd composite integers}, not a separate kind of prime.
+More explicitly, throughout the paper the class counted by $C_M$ is
+\begin{equation}\label{eq:odd-composite-convention}
+ \boxed{\CP_M=\{c\in\N:1<c<2M,\ c\equiv1\pmod2,
+                         \ c\text{ is composite}\}.}
+\end{equation}
+The parity condition $c\not\equiv0\pmod2$, equivalently
+$c\equiv1\pmod2$, is required \emph{together with} compositeness.
+Odd primes and $1$ are therefore excluded. The termwise count
+$\widehat C_t$ has the same condition, with upper bound $c\le t$.
+
+The other parity group consists of the even denominators
+$2,4,\ldots,2M$. We write $\operatorname{Even}(M):=E_M$ when
+$M$ denotes the number of even factors, with $E_M$ defined in
+\eqref{eq:even}. In the source's cutoff notation this is the
+product $\operatorname{Even}(N)$ with $N=2M$.
+This group contains \emph{the prime $2$ and all even composites}
+through $2M$; every even integer greater than $2$ is composite.
+Thus it handles composites of the other parity, but is not a
+composite-only class. The products Odd1 and Odd2 are two
+normalizations of the \emph{same} odd denominators, both containing
+odd primes and odd composites, rather than two disjoint classes.
+For example, $\widehat C_8=0$ despite the even composites $4,6,8$,
+and $\widehat C_9=1$ because $9$ is the first odd composite.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Denominator group & Examples & Treatment\\
+\midrule
+Even integers & $2,4,6,8,\ldots$ & Even product $E_M$\\
+Odd primes & $3,5,7,11,\ldots$ & Prime product and count $P_M$\\
+Odd composites & $9,15,21,25,\ldots$ & Composite product and count $C_M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The main assertions below are elementary finite identities, with
+proofs independent of numerical checks. We do not claim a new
+primality algorithm, an asymptotic formula, or a proof that infinitely
+many twin primes exist. Those conclusions do not follow merely
+by rewriting a count as an exponent.
+
+\section{Telescoping products for reciprocal and harmonic terms}
+For an integer $L\ge1$, put
+\begin{equation}\label{eq:telescoping}
+ R_L=\prod_{m=2}^{L}\left(1-\frac1m\right)
+ =\prod_{m=2}^{L}\frac{m-1}{m}=\frac1L.
+\end{equation}
+For $L=1$ the empty-product convention gives $R_1=1$.
+For $L\ge2$, cancelling adjacent numerators and denominators
+proves the identity. The upper endpoint is $L$: ending with
+$L/(L+1)$ would instead give $1/(L+1)$.
+
+Thus a finite harmonic number has the representation
+\begin{equation}\label{eq:harmonic}
+ \mathcal H_L=\sum_{t=1}^{L}\frac1t
+ =\sum_{t=1}^{L}\prod_{m=2}^{t}\left(1-\frac1m\right).
+\end{equation}
+This rewrites each summand without changing its value. It does
+not turn every harmonic term into $1/2$. Nor does it justify
+index shifts through $1/0$ or manipulations of an infinite sum
+as a finite real number. The ordinary harmonic series diverges:
+each block $2^{b-1}<t\le2^b$ contributes at least $1/2$.
+All product arguments below therefore use finite cutoffs.
+
+At an even cutoff $2M$, define
+\begin{align}
+ E_M&=\prod_{a=1}^{M}\frac{2a-1}{2a},\label{eq:even}\\
+ O_M&=\prod_{a=1}^{M-1}\frac{2a}{2a+1}.\label{eq:odd}
+\end{align}
+The factors of $R_{2M}$ split by even and odd denominators,
+giving the exact relation
+\begin{equation}\label{eq:evenodd}
+ \boxed{E_M O_M=\frac1{2M}.}
+\end{equation}
+This split partitions \emph{all integers}, rather than prime
+powers or only prime divisors of $2M$.
+
+\subsection{Prime and composite parameters for each harmonic term}
+For each integer denominator $t\ge1$, let $\widehat P_t$ and
+$\widehat C_t$ count the odd primes and odd composites at most $t$.
+These termwise counts are distinct from the even-cutoff subscript
+$M$ used elsewhere: explicitly,
+\begin{equation}\label{eq:term-counts}
+ \widehat P_t=P_{\lfloor(t+1)/2\rfloor},\qquad
+ \widehat C_t=C_{\lfloor(t+1)/2\rfloor},\qquad
+ r_t:=\left\lfloor\frac{t-1}{2}\right\rfloor
+     =\widehat P_t+\widehat C_t.
+\end{equation}
+For odd $t$, the new denominator itself is included. For even $t$,
+the counts are unchanged from $t-1$. In particular, both counts
+are zero at $t=1,2$. Thus each harmonic term has the exact
+powers-of-two representation
+\begin{equation}\label{eq:term-binary-weight}
+ \boxed{\frac1t=
+ \frac{2^{\widehat P_t+\widehat C_t}}{2^{r_t}\,t},\qquad t\ge1.}
+\end{equation}
+The numerator and denominator powers cancel because their
+exponents count the same classified odd values.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $\widehat P_t$ & $\widehat C_t$ & $r_t$ & Harmonic term\\
+\midrule
+1 & 0 & 0 & 0 & $1$\\
+2 & 0 & 0 & 0 & $1/2$\\
+3 & 1 & 0 & 1 & $1/3$\\
+4 & 1 & 0 & 1 & $1/4$\\
+5 & 2 & 0 & 2 & $1/5$\\
+6 & 2 & 0 & 2 & $1/6$\\
+7 & 3 & 0 & 3 & $1/7$\\
+8 & 3 & 0 & 3 & $1/8$\\
+9 & 3 & 1 & 4 & $1/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first eight rows agree with the author's supplied image;
+the ninth shows the first odd-composite increment.
+
+\subsection{Extracting one over square root of two and reindexing}
+For any real $a$, and with the same parameters in both numerators,
+\begin{equation}\label{eq:extract-half-power}
+ \frac{2^{P+C}}{2^a}
+ =\frac1{\sqrt2}\frac{2^{P+C}}{2^{a-1/2}}.
+\end{equation}
+Lowering the denominator exponent by $1/2$ multiplies the inner
+term by $\sqrt2$, exactly compensating for the extracted factor.
+Since $1/\sqrt2=\sin(\pi/4)=\sin45^\circ$, the finite partial sum
+can be written
+\begin{equation}\label{eq:harmonic-sine-extraction}
+ \mathcal H_L=\sin(\pi/4)
+ \sum_{t=1}^{L}
+ \frac{2^{\widehat P_t+\widehat C_t}}{2^{r_t-1/2}\,t}.
+\end{equation}
+Reindexing is a separate step. Put $j=t-2$, so $t=j+2$.
+Then the first index becomes $-1$, the last becomes $L-2$,
+and both count subscripts must shift with the denominator:
+\begin{equation}\label{eq:harmonic-negative-index}
+ \boxed{\mathcal H_L=\sin(\pi/4)
+ \sum_{j=-1}^{L-2}
+ \frac{2^{\widehat P_{j+2}+\widehat C_{j+2}}}
+ {2^{\lfloor(j+1)/2\rfloor-1/2}\,(j+2)}.}
+\end{equation}
+At $j=-1$, the inner term is $\sqrt2$, which becomes $1$
+after multiplication by $\sin(\pi/4)$. At $j=0$, the inner term
+is $\sqrt2/2$, which becomes $1/2$. No denominator vanishes.
+The floor is essential for alternating odd and even denominators;
+the even-cutoff identity $P_M+C_M=M-1$ cannot be inserted with
+a half-integer count index.
+
+The expression in \eqref{eq:harmonic-negative-index} is a sum
+indexed from $-1$, not the undefined sum of $1/j$ through $j=0$.
+Every finite equality is exact. In the limit $L\to\infty$,
+the partial sums on both sides diverge to $+\infty$. One may
+describe the equality through those partial sums, but extracting
+$\sin45^\circ$ does not produce a finite sum, alter convergence,
+or establish a zeta functional equation.
+
+\subsection{The multiplication-chain convention and the extra one}
+The factor $1/2$ also appears directly in the original product:
+\begin{equation}\label{eq:chain-initial-half}
+ \frac1N=\left(1-\frac12\right)
+ \prod_{x=3}^{N}\left(1-\frac1x\right)
+ =\frac12\prod_{x=3}^{N}\left(1-\frac1x\right),\qquad N\ge2.
+\end{equation}
+Using the count that includes $1$, the intended exponent balance is
+\begin{equation}\label{eq:chain-count-exponent-balance}
+ \boxed{\frac1N=\frac12
+ \left(\frac{2^{\widehat P_N+\widehat C_N+1}}
+ {2^{R_N-1}\,N}\right),\qquad
+ R_N=\widehat P_N+\widehat C_N+1.}
+\end{equation}
+This normalized identity holds also for $N=1$. The numerator
+exponent exceeds the denominator exponent by exactly one:
+$(\widehat P_N+\widehat C_N+1)-(R_N-1)=1$.
+Thus the inner expression is $2/N$. The multiplication chain
+supplies its first factor $1/2$; the extra one in the count
+identity records the integer $1$, which is neither prime nor
+composite. This convention is consistent with $r_N=R_N-1$;
+it changes neither the counts nor any harmonic term.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\small
+\textbf{Extracting a common factor $1/2$.} For the termwise
+parameters illustrated below, the finite harmonic sum is
+\begin{equation}\label{eq:harmonic-half-extraction}
+ \boxed{\mathcal H_L=\sum_{N=1}^{L}\frac1N
+ =\frac12\sum_{N=1}^{L}
+ \frac{2^{\widehat P_N+\widehat C_N}}{2^{r_N-1}\,N},
+ \qquad r_N=\left\lfloor\frac{N-1}{2}\right\rfloor.}
+\end{equation}
+Here $\widehat P_N+\widehat C_N=r_N$, so every inner summand
+equals $2/N$. Thus the inner series begins
+$2+1+2/3+2/4+\cdots$. If the count includes the integer $1$,
+write $R_N=r_N+1=\lceil N/2\rceil$ instead; then
+$\widehat P_N+\widehat C_N+1=R_N$. In particular,
+$P_M+C_M+1=M$ at the even cutoff $N=2M$.
+The factor $N$ multiplies the denominator $2^{r_N-1}$.
+The identities hold at every finite cutoff, with divergence
+preserved as $L\to\infty$.
+\end{minipage}
+\medskip
+\includegraphics[width=.73\linewidth,height=.76\textheight,keepaspectratio]
+ {figures/harmonic_term_pc_parameters.png}
+\caption{Author-supplied image of source Section~4.1, showing
+the reciprocal multiplication chains and prime/composite counts
+for denominators $1$ through $8$. Its parameters correspond to
+$\widehat P_t,\widehat C_t$ in \eqref{eq:term-counts}.
+The image is reproduced unchanged. Its displayed summation
+starting at $N=0$ is interpreted here with harmonic denominators
+$t\ge1$; the corrected negative-index form is
+\eqref{eq:harmonic-negative-index}, with denominator $j+2$.
+The image supports the termwise count examples; the $1/2$
+extraction above it follows by cancelling the equal count
+exponents, while the $\sin45^\circ$ extraction is derived in
+\eqref{eq:harmonic-sine-extraction}.}
+\label{fig:termwise-source}
+\end{figure}
+\clearpage
+
+\section{The linear sum and forward composite generation}
+The fixed-coefficient sum of \cite{wrapping}, at the phase $z=-1$, is
+\begin{equation}\label{eq:sum}
+ f(T,n)=(-1)^n(-1)^n-1
+       +T\sum_{a=2}^{n-1}(-1)^a(-1)^a=T(n-2),\quad n\ge2.
+\end{equation}
+There are $n-2$ summands; for $n=2$ the sum is empty.
+In particular, with a multiplier $b\ge2$,
+\begin{equation}\label{eq:forward}
+ \boxed{f(d,b+2)=db.}
+\end{equation}
+Here $d$ is the coefficient, $b+2$ is the sum index, and $db$
+is the output. To classify a target, its value need not be the
+coefficient. Keeping a fixed target as coefficient generates
+only its own multiples.
+
+\begin{theorem}\label{thm:composites}
+The set of odd composites below $2M$ is exactly
+\begin{equation}\label{eq:composite-set}
+ \boxed{\CP_M=\{f(d,b+2):\ 3\le d\le b,\ d,b\text{ odd},\ db<2M\}.}
+\end{equation}
+It suffices to enumerate odd $d\le\lfloor\sqrt{2M-1}\rfloor$.
+\end{theorem}
+\begin{proof}
+Every displayed output has two factors at least $3$, and is
+therefore odd and composite. Conversely, if $c<2M$ is odd and
+composite, write $c=db$ with $3\le d\le b$. Both factors are
+odd, $d\le\sqrt c\le\sqrt{2M-1}$, and $c=f(d,b+2)$.
+\end{proof}
+An equivalent forward enumeration is to mark the odd arithmetic
+progression $d^2,d(d+2),d(d+4),\ldots<2M$ for each such $d$.
+Different factorizations may mark the same value; for instance,
+$45=3\cdot15=5\cdot9$. Counts must use the \emph{set} of outputs,
+not the number of representations. Starting at multiplier $b=1$
+would wrongly mark $d$ itself and must be avoided.
+
+Let
+\begin{equation}\label{eq:prime-set}
+ \PP_M=\{3,5,\ldots,2M-1\}\setminus\CP_M,\quad
+ P_M=|\PP_M|,\quad C_M=|\CP_M|.
+\end{equation}
+Every odd integer in this range is either prime or composite, so
+\begin{equation}\label{eq:count-partition}
+ \boxed{P_M+C_M=M-1.}
+\end{equation}
+In conventional prime-counting notation this says
+$\pi(2M)=P_M+1$, the additional prime being $2$.
+
+\section{One normalized factor of two per odd denominator}
+Separate the odd reciprocal product into its prime and composite parts:
+\begin{equation}\label{eq:prime-composite-products}
+ Q_{\rm p}(M)=\prod_{p\in\PP_M}\frac{p-1}{p},\qquad
+ Q_{\rm c}(M)=\prod_{c\in\CP_M}\frac{c-1}{c}.
+\end{equation}
+These are restricted telescoping factors, not an Euler product
+over all multiples of each prime. Their product is $O_M$.
+
+For the source's two odd normalizations define
+\begin{equation}\label{eq:normalizations}
+ D_M=\prod_{a=1}^{M-1}\frac{2a+1}{a},\qquad
+ U_M=\prod_{a=1}^{M-1}\frac{2a+1}{a+1}.
+\end{equation}
+Here $D_M$ corresponds to \texttt{Odd2} and $U_M$ to
+\texttt{Odd1}, with endpoints fixed as above.
+For each $a$ the original odd denominator is $m=2a+1$ and
+\begin{equation}\label{eq:local-two}
+ \boxed{\frac{2a+1}{a}\left(1-\frac1{2a+1}\right)=2.}
+\end{equation}
+This identity applies equally to prime and composite denominators.
+The even numerator also has the sum representation
+$2a=f(2,a+2)$, linking the normalization to the same multiplication rows.
+
+\begin{theorem}\label{thm:normalized}
+For every integer $M\ge1$,
+\begin{align}
+ D_M Q_{\rm p}(M)Q_{\rm c}(M)&=2^{M-1}=2^{P_M}2^{C_M},\label{eq:normalized-all}\\
+ U_M Q_{\rm p}(M)Q_{\rm c}(M)&=\frac{2^{M-1}}{M},\label{eq:normalized-other}\\
+ U_M&=2^M E_M.\label{eq:normalized-even}
+\end{align}
+\end{theorem}
+\begin{proof}
+Multiply \eqref{eq:local-two} for $a=1,\ldots,M-1$ to
+obtain the first line. Also
+$D_M/U_M=\prod_{a=1}^{M-1}(a+1)/a=M$, proving the second.
+Finally, multiplying each factor $(2a+1)/(2a+2)$ by $2$
+gives $U_M=2^{M-1}\prod_{a=1}^{M-1}(2a+1)/(2a+2)=2^M E_M$.
+The empty cases $M=1$ satisfy all three lines as well.
+\end{proof}
+
+One can separate even the normalized factors by primality:
+\begin{equation}\label{eq:restricted-D}
+ D_{\rm p}(M)=\prod_{p\in\PP_M}\frac{2p}{p-1},\qquad
+ D_{\rm c}(M)=\prod_{c\in\CP_M}\frac{2c}{c-1}.
+\end{equation}
+Then
+\begin{equation}\label{eq:restricted-two}
+ \boxed{D_{\rm p}Q_{\rm p}=2^{P_M},\qquad
+ D_{\rm c}Q_{\rm c}=2^{C_M},\qquad D_{\rm p}D_{\rm c}=D_M.}
+\end{equation}
+Each extracted two records one classified denominator; it is
+not the prime factorization of that denominator.
+
+\subsection{General multiplication formulas for each class}
+List the odd primes below $2M$ in increasing order as
+$p_1,\ldots,p_{P_M}$ and the distinct odd composites below $2M$
+as $c_1,\ldots,c_{C_M}$. The subscript is a position in a list,
+not the numerical value of the prime or composite. Then the
+source's prime and composite products have the general forms
+\begin{align}
+ Q_{\rm p}(M)&=\prod_{t=1}^{P_M}\left(1-\frac1{p_t}\right)
+ =2^{P_M}\prod_{t=1}^{P_M}\frac{(p_t-1)/2}{p_t},
+ \label{eq:general-prime-product}\\
+ Q_{\rm c}(M)&=\prod_{t=1}^{C_M}\left(1-\frac1{c_t}\right)
+ =2^{C_M}\prod_{t=1}^{C_M}\frac{(c_t-1)/2}{c_t}.
+ \label{eq:general-composite-product}
+\end{align}
+Equivalently, the reciprocal formulas that extract one factor
+$1/2$ per denominator are
+\begin{align}
+ \frac1{Q_{\rm p}(M)}
+ &=2^{-P_M}\prod_{t=1}^{P_M}\frac{p_t}{(p_t-1)/2},
+ \label{eq:general-prime-reciprocal}\\
+ \frac1{Q_{\rm c}(M)}
+ &=2^{-C_M}\prod_{t=1}^{C_M}\frac{c_t}{(c_t-1)/2}.
+ \label{eq:general-composite-reciprocal}
+\end{align}
+For an individual composite $c=f(d,b+2)=db$, the relevant factors are
+\begin{equation}\label{eq:individual-composite-factor}
+ 1-\frac1c=\frac{db-1}{db},\qquad
+ \frac{c}{(c-1)/2}=\frac{2db}{db-1},\qquad
+ \frac{2db}{db-1}\frac{db-1}{db}=2.
+\end{equation}
+For an individual prime $p$, the corresponding factors are
+$(p-1)/p$ and $2p/(p-1)$, again with product $2$.
+The composite product includes each value $c$ once, even when
+it has more than one factorization $db$.
+
+The general multiplication formulas for all odd denominators are
+\begin{align}
+ \operatorname{Odd1}(2M)=U_M
+ &=\prod_{a=1}^{M-1}\frac{2a+1}{a+1}
+ =\prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m+1},
+ \label{eq:general-odd1-product}\\
+ \operatorname{Odd2}(2M)=D_M
+ &=\prod_{a=1}^{M-1}\frac{2a+1}{a}
+ =\prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m-1}.
+ \label{eq:general-odd2-product}
+\end{align}
+In these formulas $a$ runs through consecutive integers, whereas
+$p_t$ and $c_t$ run through the classified lists. Replacing those
+lists by an unfiltered consecutive range would include the wrong
+denominators. As an additional closed form, separating the even
+factors from $(2M)!$ gives
+\begin{equation}\label{eq:odd-factorial-products}
+ \boxed{U_M=\frac{\binom{2M}{M}}{2^M},\qquad D_M=M U_M.}
+\end{equation}
+Indeed, $1\cdot3\cdots(2M-1)=(2M)!/(2^M M!)$;
+the denominators in $U_M$ multiply to $M!$ and those in $D_M$
+to $(M-1)!$. These forms include the empty case $M=1$.
+
+\subsection{Source Section 2.1.6: combining the four products}
+Multiplying the two reciprocal products in
+\eqref{eq:general-prime-reciprocal} and
+\eqref{eq:general-composite-reciprocal} gives
+\begin{equation}\label{eq:source-216-derivation}
+ \frac1{Q_{\rm p}(M)Q_{\rm c}(M)}
+ =2^{-(P_M+C_M)}
+   \prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m-1}
+ =2^{-(P_M+C_M)}D_M.
+\end{equation}
+Rearranging yields the multiplication equations corresponding
+to source labels (2.1.6.1) and (2.1.6.2):
+\begin{align}
+ \boxed{\frac{2^{P_M}2^{C_M}}{Q_{\rm p}(M)Q_{\rm c}(M)}
+       =D_M=\operatorname{Odd2}(2M),}
+ \label{eq:source-2161}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{Q_{\rm p}(M)Q_{\rm c}(M)}
+       =M U_M=\frac N2\operatorname{Odd1}(N),\quad N=2M.}
+ \label{eq:source-2162}
+\end{align}
+The second line uses $D_M/U_M=M$, whose telescoping proof was
+given in Theorem~\ref{thm:normalized}. Thus all four products
+combine without a remaining unclassified odd denominator.
+
+\subsection{Source Section 2.1.7: the count and the factor one-half}
+The count identity and its two powers-of-two forms are
+\begin{align}
+ \boxed{P_M+C_M+1=M=\frac N2,}\label{eq:source-217-count}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{2^M}=\frac12,}
+ \label{eq:source-217-half}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{2^{M-1}}=1.}
+ \label{eq:source-218-one}
+\end{align}
+These reproduce source labels (2.1.7) and (2.1.8) with an explicit
+cutoff. There are $M$ odd positive integers below $2M$ when $1$
+is included. Of these, $M-1$ are the classified denominators;
+$1$ is neither prime nor composite. This accounts for the extra
+one in the count and for the missing factor of two relative to
+$2^M$. It does not assert that every harmonic term equals $1/2$.
+At cutoff $26$, $M=13$, $P_M=8$, and $C_M=4$, so
+\begin{align}
+ \frac{2^8\,2^4}{2^{13}}&=\frac12,\qquad
+ \frac{2^8\,2^4}{2^{12}}=1,\label{eq:source-217-example}\\
+ \frac{2^8\,2^4}{Q_{\rm p}(13)Q_{\rm c}(13)}&=D_{13}=13U_{13}.
+\end{align}
+
+\section{Exact example at cutoff 26}
+Take $M=13$, so the twelve odd denominators run from $3$ to $25$.
+They partition as follows:
+\begin{align*}
+ \PP_{13}&=\{3,5,7,11,13,17,19,23\},\quad P_{13}=8,\\
+ \CP_{13}&=\{9,15,21,25\},\quad C_{13}=4.
+\end{align*}
+The composite witnesses include
+$9=f(3,5)$, $15=f(3,7)$, $21=f(3,9)$, and $25=f(5,7)$.
+The source's calculator values are reproduced exactly by
+\begin{align}
+ Q_{\rm p}(13)&=\frac{221184}{676039},&
+ Q_{\rm c}(13)&=\frac{512}{675},\label{eq:example-products}\\
+ D_{13}&=\frac{16900975}{1024},&
+ U_{13}&=\frac{16900975}{13312}.\label{eq:example-D}
+\end{align}
+Their combinations satisfy
+\begin{equation}\label{eq:example-combined}
+ D_{13}Q_{\rm p}(13)Q_{\rm c}(13)=4096=2^{12},\qquad
+ U_{13}Q_{\rm p}(13)Q_{\rm c}(13)=\frac{4096}{13}.
+\end{equation}
+Also $E_{13}Q_{\rm p}(13)Q_{\rm c}(13)=1/26$.
+The exponent is $M-1=N/2-1=12$. If instead the source uses
+the largest odd denominator $25$ as an endpoint variable,
+the same count is $(25-1)/2=12$. Distinguishing these two
+endpoint conventions resolves the exponent ambiguity.
+
+\clearpage
+\subsection{Supporting GeoGebra examples from the source manuscript}
+Figures~\ref{fig:source-geogebra-odd2} and
+\ref{fig:source-geogebra-odd1} reproduce the two original embedded
+GeoGebra screenshots from pages~7 and~8 of \cite{source}, respectively.
+They provide numerical examples of the exact finite identities proved
+above. The images are reproduced unchanged; their source labels
+\texttt{Prime}, \texttt{Composit}, \texttt{Odd2}, and \texttt{Odd1}
+correspond here to $Q_{\rm p}(13)$, $Q_{\rm c}(13)$, $D_{13}$,
+and $U_{13}$, respectively.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/geogebra_source_page7.png}
+\caption{Original GeoGebra example from page~7 of \cite{source}.
+At cutoff $26$, the eight odd-prime factors and four odd-composite
+factors, multiplied by \texttt{Odd2}, give
+$D_{13}Q_{\rm p}(13)Q_{\rm c}(13)=4096=2^{12}$.
+This supports the worked example in \eqref{eq:example-combined};
+the general identity is proved in Theorem~\ref{thm:normalized}.}
+\label{fig:source-geogebra-odd2}
+\end{figure}
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth,height=.74\textheight,keepaspectratio]
+ {figures/geogebra_source_page8.png}
+\caption{Original GeoGebra example from page~8 of \cite{source}.
+The same prime and composite factors, now multiplied by
+\texttt{Odd1}, give $U_{13}Q_{\rm p}(13)Q_{\rm c}(13)=4096/13$.
+The screenshot's endpoint $25$ is the largest odd denominator;
+its exponent $25/2-1/2=12$ and denominator $25/2+1/2=13$
+agree with $M=13$ and the fixed cutoff $N=26$.}
+\label{fig:source-geogebra-odd1}
+\end{figure}
+\clearpage
+
+\section{Powers-of-two prime-count encoding}
+\begin{definition}
+For $M\ge1$, define the positive integer
+\begin{equation}\label{eq:B}
+ \boxed{B_M=2^{M-1-C_M}=2^{P_M}.}
+\end{equation}
+In particular, $B_1=1$.
+\end{definition}
+This can equivalently be obtained by removing the composite
+normalization from the total normalized product, or directly as
+$D_{\rm p}Q_{\rm p}$. It is not necessary to construct the large
+integer $B_M$ to store the information: its exponent $P_M$ suffices.
+
+\begin{theorem}\label{thm:single-ratio}
+For $M\ge2$,
+\begin{equation}\label{eq:single-ratio}
+ \boxed{\frac{B_M}{B_{M-1}}=
+ \begin{cases}2,&2M-1\text{ is prime},\\
+ 1,&2M-1\text{ is composite}.
+ \end{cases}}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The odd denominators below $2M$ add exactly one new value,
+$2M-1$, to those below $2M-2$. If it is composite,
+$C_M-C_{M-1}=1$; otherwise that difference is zero.
+Consequently
+$P_M-P_{M-1}=1-(C_M-C_{M-1})$ equals zero or one,
+respectively. Exponentiating with base two proves the result.
+\end{proof}
+Thus
+\begin{equation}\label{eq:indicator}
+ \mathbf1_{\{2M-1\text{ prime}\}}
+ =1-(C_M-C_{M-1})=\log_2(B_M/B_{M-1}).
+\end{equation}
+This gives an exact encoding after composite exclusion. Evaluating
+$C_M$ still requires identifying which odd values are composite;
+the exponent identity does not remove that requirement.
+
+\section{Twin-prime centers, constant gaps, and relative angles}
+\begin{corollary}\label{cor:twins}
+For every integer $M\ge2$,
+\begin{equation}\label{eq:twin-ratio}
+ \boxed{(2M-1,2M+1)\text{ are both prime}
+       \iff B_{M+1}/B_{M-1}=4.}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The two single-step ratios in
+$B_{M+1}/B_{M-1}=(B_{M+1}/B_M)(B_M/B_{M-1})$
+are each one or two. Their product equals four exactly when
+both new odd endpoints are prime.
+\end{proof}
+Equivalently, since two odd candidates are added,
+the condition is $C_{M+1}-C_{M-1}=0$.
+One prime endpoint gives ratio two, and no prime endpoint gives
+ratio one. Examples are recorded below.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$M$ & Endpoints & $B_{M+1}/B_{M-1}$ & Outcome\\
+\midrule
+2 & $(3,5)$ & 4 & Twin primes\\
+6 & $(11,13)$ & 4 & Twin primes\\
+12 & $(23,25)$ & 2 & One endpoint composite\\
+25 & $(49,51)$ & 1 & Both endpoints composite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The underlying sum has constant differences
+\begin{equation}\label{eq:gap}
+ f(T,n+h)-f(T,n)=hT,\qquad n\ge2,\ h\ge0.
+\end{equation}
+For $T\ne0$ a step of two has normalized gap two, independent
+of the starting index. In particular,
+\begin{equation}\label{eq:twin-sums}
+ (2M-1,2M+1)=(f(1,2M+1),f(1,2M+3)).
+\end{equation}
+The sum supplies the candidate spacing; Corollary~\ref{cor:twins}
+encodes whether both endpoints pass composite exclusion.
+
+Except for $(3,5)$, twin primes must have center $2M=6q$.
+Indeed, primes greater than three have residues one or five
+modulo six, and two of them differing by two must have residues
+five and one in that order. For the angle map
+$V(t)=\exp(\ii\pi t/6)$,
+\begin{equation}\label{eq:angles}
+ V(6q-1)=(-1)^q\ee^{-\ii\pi/6},\qquad
+ V(6q+1)=(-1)^q\ee^{\ii\pi/6}.
+\end{equation}
+Thus candidates lie symmetrically at $q\pi\pm\pi/6$, separated
+by $\pi/3$. Their locations repeat when $q$ increases by two,
+whether or not the integers are prime. This is an angle-class
+description, not an independent primality test.
+
+\section{The Euler product and the multiplication-chain comparison}
+\subsection{Multiplication of factors versus division by prime factors}
+The Euler product for the Riemann zeta function is
+\begin{equation}\label{eq:euler-infinite}
+ \boxed{\zeta(s)=\sum_{m=1}^{\infty}m^{-s}
+       =\prod_{p\text{ prime}}(1-p^{-s})^{-1},\qquad \Re s>1.}
+\end{equation}
+See \cite{dlmf}, equations (25.2.1) and (25.2.11).
+For positive integers $m$, powers mean $m^{-s}=\exp(-s\ln m)$.
+Each reciprocal factor can be viewed as division by $1-p^{-s}$.
+For $\Re s>0$, a single factor expands as
+\begin{equation}\label{eq:euler-geometric}
+ \frac1{1-p^{-s}}=1+p^{-s}+p^{-2s}+\cdots.
+\end{equation}
+Multiplying over distinct primes gives the integer terms once
+each, by unique prime factorization. In the half-plane
+$\Re s>1$, absolute convergence justifies the full expansion.
+
+The author's chain instead multiplies the factors themselves
+over \emph{all integer denominators}, at exponent $s=1$:
+\begin{equation}\label{eq:author-versus-euler}
+ \prod_{m=2}^{N}(1-1/m)=1/N,\qquad
+ \prod_{m=2}^{N}(1-1/m)^{-1}=N.
+\end{equation}
+Thus ``Euler uses division and the chain uses multiplication''
+describes the orientation of the factors. There is a second
+difference: prime denominators versus all integer denominators.
+Both constructions are products in the usual mathematical sense.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Construction & Factors included & Result or interpretation\\
+\midrule
+Reciprocal chain & $1-1/m$, all $2\le m\le N$ & $1/N$\\
+Inverted chain & $(1-1/m)^{-1}$, all $2\le m\le N$ & $N$\\
+Finite Euler product & $(1-p^{-s})^{-1}$, primes $p\le N$ & $\mathcal E_N(s)$\\
+Infinite Euler product & $(1-p^{-s})^{-1}$, all primes & $\zeta(s)$ for $\Re s>1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Composite-indexed geometric factors must not be inserted as
+additional Euler factors. For example, using both $2$ and $4$
+as indices would produce the denominator $4$ once from the
+$2$-factor and again from the $4$-factor.
+
+\subsection{Finite composite cancellation recovers the Euler product}
+For $N\ge2$ and $\Re s>0$, define
+\begin{align}
+ A_N(s)&=\prod_{m=2}^{N}(1-m^{-s}),\label{eq:all-integer-s-product}\\
+ K_N(s)&=\prod_{\substack{2\le c\le N\\c\text{ composite}}}(1-c^{-s}),
+ \label{eq:all-composite-s-product}\\
+ \mathcal E_N(s)&=\prod_{\substack{p\le N\\p\text{ prime}}}(1-p^{-s})^{-1}.
+ \label{eq:finite-euler}
+\end{align}
+Here $K_N$ includes \emph{both even and odd composites}; it is
+not the odd-only composite product $Q_{\rm c}$ of the paper.
+The factor $2$ is prime and is not included in $K_N$.
+No factors vanish in the stated half-plane.
+
+\begin{proposition}\label{prop:finite-euler-cancellation}
+For the finite products above,
+\begin{equation}\label{eq:finite-euler-cancellation}
+ \boxed{\mathcal E_N(s)=\frac{K_N(s)}{A_N(s)}.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Partition the integer indices into primes and composites:
+\[
+ A_N(s)=\left(\prod_{p\le N}(1-p^{-s})\right)K_N(s).
+\]
+Divide by the nonzero products and rearrange.
+\end{proof}
+The forward multiplication rows $f(d,b+2)=db$, with $d,b\ge2$,
+identify precisely which composite factors enter $K_N$.
+All repeated representations must again be counted once.
+At $s=1$, telescoping gives the especially simple relation
+\begin{equation}\label{eq:finite-euler-at-one}
+ \boxed{\mathcal E_N(1)=N K_N(1)
+       =N\prod_{\substack{c\le N\\c\text{ composite}}}
+              \left(1-\frac1c\right).}
+\end{equation}
+The telescoping evaluation of $A_N$ is special to $s=1$;
+it cannot be assumed for arbitrary $s$.
+
+For a finite prime cutoff, the geometric expansion of
+$\mathcal E_N(s)$ includes all positive integers whose prime
+factors are at most $N$. It includes arbitrarily large such
+integers, so it is not the finite Dirichlet sum
+$\sum_{m=1}^{N}m^{-s}$. For instance,
+$\mathcal E_2(1)=1+1/2+1/4+\cdots=2$, whereas
+$\mathcal H_2=3/2$.
+
+\subsection{Relation to the paper's even and odd products}
+At the even cutoff $N=2M$, extend the paper's notation by
+\begin{align}
+ E_M(s)&=\prod_{a=1}^{M}(1-(2a)^{-s}),\label{eq:even-s-product}\\
+ Q_{\rm p}(M;s)&=\prod_{p\in\PP_M}(1-p^{-s}),\qquad
+ Q_{\rm c}(M;s)=\prod_{c\in\CP_M}(1-c^{-s}).
+ \label{eq:odd-s-products}
+\end{align}
+They reduce at $s=1$ to $E_M$, $Q_{\rm p}(M)$, and
+$Q_{\rm c}(M)$, respectively. The parity partition and the
+Euler product are related by
+\begin{align}
+ A_{2M}(s)&=E_M(s)Q_{\rm p}(M;s)Q_{\rm c}(M;s),
+ \label{eq:parity-s-partition}\\
+ \mathcal E_{2M}(s)
+ &=\frac1{(1-2^{-s})Q_{\rm p}(M;s)}
+ =\frac{E_M(s)Q_{\rm c}(M;s)}{(1-2^{-s})A_{2M}(s)}.
+ \label{eq:parity-euler-connection}
+\end{align}
+Dividing $E_M(s)$ by $1-2^{-s}$ removes its prime-$2$ factor
+and leaves only even-composite factors. Hence
+$K_{2M}(s)=E_M(s)Q_{\rm c}(M;s)/(1-2^{-s})$.
+At $s=1$, \eqref{eq:parity-euler-connection} becomes
+\begin{equation}\label{eq:parity-euler-one}
+ \boxed{\mathcal E_{2M}(1)=\frac2{Q_{\rm p}(M)}
+                         =4M E_M Q_{\rm c}(M).}
+\end{equation}
+At cutoff $26$, the exact worked values give
+\begin{equation}\label{eq:euler-26-example}
+ \mathcal E_{26}(1)=\frac{676039}{110592}
+ =52 E_{13}Q_{\rm c}(13).
+\end{equation}
+The Euler factor $2=(1-1/2)^{-1}$ is attached to the prime $2$.
+This is distinct from assigning one normalized factor of two
+to every odd denominator in \eqref{eq:local-two}.
+
+\subsection{Removing multiples from an existing series}
+Building a product by division should be distinguished from
+removing terms from a series already formed. For $\Re s>1$,
+\begin{equation}\label{eq:remove-prime-multiples}
+ (1-p^{-s})\zeta(s)
+ =\sum_{\substack{m\ge1\\p\nmid m}}m^{-s}.
+\end{equation}
+Indeed, subtracting $p^{-s}\zeta(s)=\sum_{a\ge1}(pa)^{-s}$
+removes exactly the terms whose indices are multiples of $p$.
+For $p=2$ this yields
+\begin{equation}\label{eq:remove-even-multiples}
+ \boxed{(1-2^{-s})\zeta(s)
+       =\sum_{a=0}^{\infty}(2a+1)^{-s},\qquad \Re s>1,}
+\end{equation}
+in agreement with \cite{dlmf}, equation (25.2.2). The remaining
+odd series includes $1$, odd primes, and odd composites.
+For a finite set of distinct primes, multiplying their factors
+removes indices divisible by any of them, by inclusion-exclusion.
+Dividing an existing zeta series by $1-p^{-s}$ does not
+perform this exclusion; it introduces repeated
+representations instead.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Operation & Effect\\
+\midrule
+Start at $1$; divide by $1-p^{-s}$ & Introduce powers of the prime $p$\\
+Multiply $\zeta(s)$ by $1-p^{-s}$ & Remove multiples of $p$\\
+Cancel composite factors in $K_N/A_N$ & Retain reciprocal prime factors\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Infinite limits and the boundary at one}
+For $\Re s>1$, absolute convergence and unique factorization
+give $\mathcal E_N(s)\to\zeta(s)$ as $N\to\infty$.
+One justification is that every positive integer eventually
+appears in the finite-prime expansions, and their terms are
+dominated in absolute value by the convergent series
+$\sum_{m\ge1}m^{-\Re s}$.
+The finite identity $K_N(s)/A_N(s)=\mathcal E_N(s)$ therefore
+has that same limit in this half-plane.
+
+At $s=1$, every finite prime product is well-defined, but its
+limit is not finite. In fact $\mathcal E_N(1)\ge\mathcal H_N$,
+because its positive geometric expansion includes all integers
+at most $N$. Since $\mathcal H_N\to+\infty$, the finite Euler
+products also diverge. Thus neither the multiplication chain
+nor composite cancellation assigns a finite value to $\zeta(1)$.
+
+\section{Connection to complex powers and logarithmic wrapping}
+Use the pointwise principal convention $\Arg z\in(-\pi,\pi]$,
+$\Log z=\ln|z|+\ii\Arg z$, and $z^v=\exp(v\Log z)$.
+Following \cite{wrapping}, let
+\begin{equation}\label{eq:F}
+ F(S)=[\cos(\ln(1/S))+\ii\sin(\ln(1/S))]^{-\ii},\qquad S>0.
+\end{equation}
+If $W(t)$ is the representative of $t$ in $(-\pi,\pi]$, then
+$F(S)=\exp(W(-\ln S))$. At the thresholds
+$S_m=\ee^{(2m+1)\pi}$, the phase equals $-1$ and
+$F(S_m)=\ee^\pi$. The original polynomial sum is
+\begin{equation}\label{eq:H}
+ H(T,n;z)=(-z)^n-1+T\sum_{a=2}^{n-1}(-z)^a.
+\end{equation}
+At every such threshold $z=-1$, so $H(T,n;-1)=f(T,n)$.
+Forward composite generation therefore also has the expression
+$H(d,b+2;-1)=db$. The repeated phase alone does not remember
+which threshold or which multiplier was chosen.
+
+There is also a direct connection to the harmonic factors. For
+every integer $m\ge2$, put $s_m=(m-1)/m$. Since
+$0<\ln(m/(m-1))\le\ln2<\pi$, these individual factors do not wrap:
+\begin{equation}\label{eq:factor-F}
+ F(s_m)=\frac{m}{m-1},\qquad
+ \boxed{\prod_{m=2}^{L}F(s_m)=L.}
+\end{equation}
+Combining inputs before applying $F$ can change this result.
+For example, the product inputs equal $1/L$, but
+$F(1/L)=\exp(W(\ln L))$ equals $L$ only when
+$\ln L\le\pi$. This is why $F$ cannot be assumed multiplicative
+for arbitrary products.
+
+For the common point $u=\cos(\pi/6)+\ii\sin(\pi/6)$,
+$\Log u=\ii\pi/6$. The powers of two themselves admit the
+principal-power representation
+\begin{equation}\label{eq:binary-angle}
+ \boxed{B_M=u^{-6\ii P_M\ln2/\pi}.}
+\end{equation}
+Multiplication of the exponent by $\Log u$ gives $P_M\ln2$.
+This represents an already determined count; it does not classify
+primes independently. A power period of two, such as
+$(-1)^{a+2}=(-1)^a$, likewise means repetition of a point, whereas
+a twin-prime gap of two is an additive distance between distinct
+integer values. Their shared step size does not equate the operations.
+
+\section{Implementation, verification, and reproducibility}
+The standard-library Python program \texttt{harmonic\_bridge.py}
+implements the forward odd-composite construction, exact finite
+products with \texttt{fractions.Fraction}, the exponents $P_M$,
+and the twin-center ratio. It stores composite outputs in a set
+to remove repeated factorizations. It reports counts and integer
+ratios, without using floating-point logarithms to decide primality.
+The implementation and a complete minimal example are reproduced
+in Appendix~\ref{app:code}.
+
+The accompanying \texttt{verify\_harmonic\_bridge.py} checks
+composite membership against an independently implemented sieve,
+tests the finite products with rational arithmetic, and compares
+the count and twin-center criteria with that sieve. It also checks
+the angle formulas and the complex-power factor representation
+numerically away from the branch cut. The machine-readable
+\texttt{verification\_results.json} records the actual tested ranges
+and the check total. The supplied run passed $11\,605$ checks:
+partitions and binary exponents for $1\le M\le1000$, twin centers
+for $2\le M\le1000$, and exact product identities for
+$1\le M\le100$, together with the additional checks listed in
+that report. The additional termwise checks cover denominators
+$1$ through $200$ and reindexed finite harmonic sums through
+$L=100$, including exact squared identities for the positive
+$\sqrt2$ factors. Finite Euler-product checks cover cutoffs
+$2\le N\le101$ at integer exponents $s=1,2,3$, including
+the parity formulas at $s=1$. Tests support reproducibility; the proofs above
+establish the general finite identities.
+\begin{verbatim}
+python harmonic_bridge.py --cutoff 26 --center 12
+python verify_harmonic_bridge.py
+pdflatex harmonic_products_composite_exclusion.tex
+pdflatex harmonic_products_composite_exclusion.tex
+\end{verbatim}
+The forward marking method is a sieve-style enumeration rather
+than an asymptotic improvement over established sieves. Exact
+product numerators and denominators grow with the cutoff; for
+large ranges, retaining counts instead of products is preferable.
+
+\section{Scope and conclusions}
+The connection is a chain of exact finite constructions:
+the sum generates products; the distinct odd products identify
+composites; the remaining odd values identify primes; one
+normalized factor of two per retained denominator encodes their
+count. The twin-center ratio is equivalent to two simultaneous
+prime-indicator increments. These statements give an explicit
+representation of prime and twin-prime detection after composite
+exclusion, without bypassing that classification.
+
+The source's square-root-of-two and infinite-series manipulations
+are not needed for these results. A normalization valid at finite
+cutoffs does not by itself justify a shift of the divergent
+harmonic series or a statement about the zeta functional equation.
+Likewise, the finite twin criterion proves no assertion about
+infinitely many successful centers. Those questions require
+additional arguments beyond the identities developed here.
+
+\section*{Author and AI contribution statement}
+\textbf{Author: shaimaa said soltan.} The author supplied the
+original \emph{On Harmonic Series} manuscript, the motivating
+sum and angle constructions, numerical examples, and the questions
+connecting composite exclusion to powers of two.
+
+\textbf{Written and reviewed by GPT (OpenAI), at the author's request.}
+GPT drafted and organized this companion paper, made the finite
+indices and endpoint conventions explicit, derived and checked
+the stated identities and proofs, wrote the accompanying Python
+implementation and verification program, and checked the rendered
+document. This describes AI-assisted drafting and mathematical
+checking; it is not external peer review or journal acceptance.
+The manuscript makes no claim that AI checking establishes novelty.
+
+\begin{thebibliography}{9}
+\bibitem{source} shaimaa said soltan,
+\emph{On Harmonic Series}, author-provided unpublished manuscript,
+14 pages. Source calculator examples at cutoff $26$, pp.~7--10.
+\bibitem{wrapping} shaimaa said soltan,
+\emph{Reciprocal Maps from Complex Powers and Logarithmic Wrapping},
+companion manuscript, 2026.
+\url{https://github.com/shaimaasultan/Logarithmic_Wrapping}.
+\bibitem{dlmf} National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}, Section~25.2,
+equations (25.2.1), (25.2.2), and (25.2.11).
+\url{https://dlmf.nist.gov/25.2}. Accessed December~4, 2026.
+\end{thebibliography}
+
+\appendix
+\section{Exact implementation}\label{app:code}
+The following source is the accompanying program. Its forward
+composite generation and product calculations use integers and
+fractions. It requires Python 3.10 or later.
+\begingroup\footnotesize
+\verbatiminput{harmonic_bridge.py}
+\endgroup
+\end{document}
