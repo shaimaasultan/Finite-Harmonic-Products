@@ -71,7 +71,26 @@ Section 8 compares multiplication of all-integer factors with reciprocal prime f
 
 The finite cancellation identity is proved in the paper. The infinite Euler product converges to zeta(s) for Re(s) > 1; the finite prime products at s = 1 diverge as the cutoff grows. Standard identities are cited to [NIST DLMF Section 25.2](https://dlmf.nist.gov/25.2).
 
-For the principal-power background, see the related paper [Reciprocal Maps from Complex Powers and Logarithmic Wrapping](https://github.com/shaimaasultan/Logarithmic_Wrapping).
+## Background: the sum and logarithmic wrapping
+
+The related repository [Logarithmic_Wrapping](https://github.com/shaimaasultan/Logarithmic_Wrapping) provides the detailed background for the sum f(T,n), the complex phase, and the principal-power wrapping map used in this paper. Start with its [README](https://github.com/shaimaasultan/Logarithmic_Wrapping#readme), or read [Reciprocal Maps from Complex Powers and Logarithmic Wrapping](https://github.com/shaimaasultan/Logarithmic_Wrapping/blob/main/reciprocal_wrapping_shaimaa_said_soltan.pdf) for the proofs and branch conventions.
+
+In that construction,
+
+```math
+Z(S)=e^{-i\ln S},\qquad F(S)=Z(S)^{-i},
+```
+
+with complex powers evaluated using the selected principal logarithm. At the wrap thresholds S_m = exp((2m+1)pi), the phase Z(S_m) equals -1. The fixed-coefficient polynomial sum then reduces to
+
+```math
+H(T,n;z)=(-z)^n-1+T\sum_{a=2}^{n-1}(-z)^a,
+\qquad H(T,n;-1)=f(T,n)=T(n-2),\quad n\ge2.
+```
+
+Setting n = b+2 gives f(d,b+2) = db, the multiplication rows used here to generate composites. The wrapping phase supplies the value z = -1; composite exclusion comes from the nontrivial integer products, not from the repeated phase alone.
+
+**Reading guide:** the wrapping paper develops complex powers, angle reduction, branch choices, and the origin of the sum. This repository develops the harmonic-product normalization, distinct-composite counting, powers-of-two encodings, and the Euler-product comparison. Section 9 of the companion paper connects the two constructions.
 
 ## Code and verification
 
